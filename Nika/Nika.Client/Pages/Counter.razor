@@ -1,0 +1,37 @@
+﻿@page "/counter"
+@rendermode InteractiveWebAssembly
+
+<PageTitle>Counter</PageTitle>
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @_currentCount</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">IncrementCount</button>
+<button class="btn btn-info" @onclick="Decriment">Decriment</button>
+
+<hr/>
+<p role="status">Current power: @num</p>
+<button class="btn btn-success" @onclick="power">power2</button>
+<hr />
+@code {
+    private int _currentCount = 0;
+
+    private void IncrementCount()
+    {
+        _currentCount = _currentCount + 1;
+        power();
+        
+    }
+    private void Decriment()
+    {
+        _currentCount = _currentCount - 1;
+        power();
+    }
+    private int num = 0;
+
+    private void power()
+    {
+        num = (int)Math.Pow(_currentCount, 2);
+    }
+}
